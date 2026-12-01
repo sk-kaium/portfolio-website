@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizMaster - Interactive Quiz | SK Kaium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #1a1638 0%, #0c0c1d 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 25px 15px;
+    }
+    .back-btn {
+      align-self: flex-start;
+      margin-bottom: 20px;
+      color: #a970ff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(169, 112, 255, 0.12);
+      border: 1px solid rgba(169, 112, 255, 0.3);
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+    .back-btn:hover {
+      background: #a970ff;
+      color: #fff;
+      transform: translateX(-3px);
+    }
+    .quiz-card {
+      background: #17172f;
+      border: 1px solid #34345a;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 24px;
+      padding: 30px 25px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(169, 112, 255, 0.15);
+      position: relative;
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #28284e;
+    }
+    .badge {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+      padding: 5px 14px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+    .timer-pill {
+      background: #101026;
+      border: 1px solid #2b2b52;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .progress-bar-bg {
+      height: 6px;
+      background: #25254a;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #7437ca, #ec4899);
+      transition: width 0.3s ease;
+    }
+    .question-count {
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .question-text {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #fff;
+      margin-bottom: 25px;
+      min-height: 56px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+    .option-btn {
+      background: #111127;
+      border: 1.5px solid #29294e;
+      color: #e2e8f0;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.25s ease;
+    }
+    .option-btn:hover:not([disabled]) {
+      border-color: #a970ff;
+      background: #181838;
+      transform: translateX(4px);
+    }
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #25254a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #a970ff;
+    }
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.15) !important;
+      border-color: #10b981 !important;
+      color: #34d399 !important;
+    }
+    .option-btn.correct .option-letter {
+      background: #10b981;
+      color: #fff;
+    }
+    .option-btn.wrong {
+      background: rgba(244, 63, 94, 0.15) !important;
+      border-color: #f43f5e !important;
+      color: #fb7185 !important;
+    }
+    .option-btn.wrong .option-letter {
+      background: #f43f5e;
+      color: #fff;
+    }
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #28284e;
+      padding-top: 20px;
+    }
+    .score-badge {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .score-badge strong {
+      color: #a970ff;
+    }
+    .next-btn {
+      padding: 10px 22px;
+      background: linear-gradient(90deg, #7437ca, #ec4899);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.3s;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .next-btn.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .next-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(169, 112, 255, 0.4);
+    }
+    /* Results Screen */
+    .result-screen {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .trophy-icon {
+      font-size: 65px;
+      color: #fbbf24;
+      margin-bottom: 15px;
+      animation: bounce 1s infinite alternate;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+    .result-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .result-subtitle {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+    .final-score-box {
+      background: #111127;
+      border: 1px solid #29294e;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+    .final-score {
+      font-size: 48px;
+      font-weight: 800;
+      color: #a970ff;
+      margin-bottom: 4px;
+    }
+    .final-stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #252548;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .final-stats strong {
+      display: block;
+      color: #fff;
+      font-size: 16px;
+      margin-top: 2px;
+    }
+    .restart-btn {
+      padding: 14px 30px;
+      background: linear-gradient(90deg, #7437ca, #ec4899);
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+    }
+    .restart-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px rgba(169, 112, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../../index.html#projects" class="back-btn">
+    <i class="fas fa-arrow-left"></i> Back to Portfolio
+  </a>
+
+  <div class="quiz-card">
+    <div id="quizContent">
+      <div class="quiz-header">
+        <span class="badge"><i class="fas fa-bolt"></i> WEB DEV QUIZ</span>
+        <div class="timer-pill">
+          <i class="fas fa-clock"></i>
+          <span id="timerText">15s</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <div class="question-count" id="questionCount">Question 1 of 5</div>
+      <div class="question-text" id="questionText">What does HTML stand for?</div>
+
+      <div class="options-list" id="optionsList">
+        <!-- Option buttons dynamically generated -->
+      </div>
+
+      <div class="quiz-footer">
+        <div class="score-badge">Score: <strong id="scoreDisplay">0</strong></div>
+        <button class="next-btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div class="result-screen" id="resultScreen">
+      <div class="trophy-icon"><i class="fas fa-trophy"></i></div>
+      <h2 class="result-title">Quiz Completed!</h2>
+      <p class="result-subtitle" id="resultFeedback">Great job on testing your web knowledge!</p>
+
+      <div class="final-score-box">
+        <div class="final-score" id="finalScoreDisplay">500</div>
+        <span style="color: #cbd5e1; font-size: 14px;">Total Points Earned</span>
+
+        <div class="final-stats">
+          <div>
+            <span>Correct</span>
+            <strong id="correctCountDisplay" style="color: #34d399;">5/5</strong>
+          </div>
+          <div>
+            <span>Accuracy</span>
+            <strong id="accuracyDisplay">100%</strong>
+          </div>
+        </div>
+      </div>
+
+      <button class="restart-btn" id="restartBtn">
+        <i class="fas fa-redo"></i> Play Again
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What does HTML stand for?",
+        options: [
+          "Hyper Text Markup Language",
+          "High Tech Modern Language",
+          "Hyperlink and Text Main Language",
+          "Home Tool Markup Logic"
+        ],
+        answer: 0
+      },
+      {
+        question: "Which CSS property is used to create space inside an element's border?",
+        options: [
+          "margin",
+          "padding",
+          "spacing",
+          "border-spacing"
+        ],
+        answer: 1
+      },
+      {
+        question: "Which keyword declares a block-scoped variable in modern JavaScript?",
+        options: [
+          "var",
+          "function",
+          "let",
+          "define"
+        ],
+        answer: 2
+      },
+      {
+        question: "What does CSS stand for?",
+        options: [
+          "Computer Style Sheet",
+          "Cascading Style Sheets",
+          "Creative Styling Structure",
+          "Color and Style System"
+        ],
+        answer: 1
+      },
+      {
+        question: "Which JavaScript method is used to write data into browser LocalStorage?",
+        options: [
+          "localStorage.save()",
+          "localStorage.setItem()",
+          "localStorage.store()",
+          "localStorage.put()"
+        ],
+        answer: 1
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let correctAnswersCount = 0;
+    let timerInterval = null;
+    let timeLeft = 15;
+    let isAnswerSelected = false;
+
+    const questionCount = document.getElementById('questionCount');
+    const questionText = document.getElementById('questionText');
+    const optionsList = document.getElementById('optionsList');
+    const timerText = document.getElementById('timerText');
+    const progressBar = document.getElementById('progressBar');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const nextBtn = document.getElementById('nextBtn');
+
+    const quizContent = document.getElementById('quizContent');
+    const resultScreen = document.getElementById('resultScreen');
+    const finalScoreDisplay = document.getElementById('finalScoreDisplay');
+    const correctCountDisplay = document.getElementById('correctCountDisplay');
+    const accuracyDisplay = document.getElementById('accuracyDisplay');
+    const resultFeedback = document.getElementById('resultFeedback');
+    const restartBtn = document.getElementById('restartBtn');
+
+    function startTimer() {
+      timeLeft = 15;
+      timerText.innerText = `${timeLeft}s`;
+      timerText.style.color = '#fbbf24';
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerText.innerText = `${timeLeft}s`;
+
+        if (timeLeft <= 5) {
+          timerText.style.color = '#f43f5e';
+        }
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          autoRevealAnswer();
+        }
+      }, 1000);
+    }
+
+    function autoRevealAnswer() {
+      isAnswerSelected = true;
+      const current = questions[currentQuestionIndex];
+      const buttons = optionsList.querySelectorAll('.option-btn');
+      buttons[current.answer].classList.add('correct');
+      buttons.forEach(btn => btn.disabled = true);
+      nextBtn.classList.add('active');
+    }
+
+    function loadQuestion() {
+      isAnswerSelected = false;
+      nextBtn.classList.remove('active');
+      const current = questions[currentQuestionIndex];
+
+      questionCount.innerText = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+      questionText.innerText = current.question;
+      progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+
+      optionsList.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      current.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <span class="option-letter">${letters[index]}</span>
+          <span>${opt}</span>
+        `;
+        btn.addEventListener('click', () => selectAnswer(index));
+        optionsList.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function selectAnswer(selectedIndex) {
+      if (isAnswerSelected) return;
+      isAnswerSelected = true;
+      clearInterval(timerInterval);
+
+      const current = questions[currentQuestionIndex];
+      const buttons = optionsList.querySelectorAll('.option-btn');
+
+      if (selectedIndex === current.answer) {
+        buttons[selectedIndex].classList.add('correct');
+        score += 100;
+        correctAnswersCount++;
+        scoreDisplay.innerText = score;
+      } else {
+        buttons[selectedIndex].classList.add('wrong');
+        buttons[current.answer].classList.add('correct');
+      }
+
+      buttons.forEach(btn => btn.disabled = true);
+      nextBtn.classList.add('active');
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (!isAnswerSelected) return;
+
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      clearInterval(timerInterval);
+      quizContent.style.display = 'none';
+      resultScreen.style.display = 'block';
+
+      finalScoreDisplay.innerText = score;
+      correctCountDisplay.innerText = `${correctAnswersCount}/${questions.length}`;
+      const accuracy = Math.round((correctAnswersCount / questions.length) * 100);
+      accuracyDisplay.innerText = `${accuracy}%`;
+
+      if (accuracy >= 80) {
+        resultFeedback.innerText = 'Outstanding! You are a Frontend Master!';
+      } else if (accuracy >= 60) {
+        resultFeedback.innerText = 'Great effort! Good web development knowledge!';
+      } else {
+        resultFeedback.innerText = 'Good try! Keep learning and playing!';
+      }
+    }
+
+    restartBtn.addEventListener('click', () => {
+      currentQuestionIndex = 0;
+      score = 0;
+      correctAnswersCount = 0;
+      scoreDisplay.innerText = 0;
+      resultScreen.style.display = 'none';
+      quizContent.style.display = 'block';
+      loadQuestion();
+    });
+
+    // Start quiz
+    loadQuestion();
+  </script>
+</body>
+</html>

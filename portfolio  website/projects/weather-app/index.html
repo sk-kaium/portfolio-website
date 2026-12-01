@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Forecast App | SK Kaium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #1a1b3a 0%, #0c0c1d 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 25px 15px;
+    }
+    .back-btn {
+      align-self: flex-start;
+      margin-bottom: 20px;
+      color: #a970ff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(169, 112, 255, 0.12);
+      border: 1px solid rgba(169, 112, 255, 0.3);
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+    .back-btn:hover {
+      background: #a970ff;
+      color: #fff;
+      transform: translateX(-3px);
+    }
+    .weather-card {
+      background: #17172f;
+      border: 1px solid #34345a;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      padding: 30px 25px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(169, 112, 255, 0.15);
+      text-align: center;
+    }
+    .app-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      background: linear-gradient(90deg, #38bdf8, #a970ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .app-subtitle {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 12px 18px;
+      background: #0f0f24;
+      border: 1.5px solid #2e2e50;
+      border-radius: 25px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+    .search-box input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+    }
+    .search-box button {
+      padding: 12px 20px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      border: none;
+      border-radius: 25px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+    .search-box button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+    }
+    .quick-cities {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+    .quick-city {
+      background: #202042;
+      color: #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 15px;
+      font-size: 12px;
+      cursor: pointer;
+      border: 1px solid #333360;
+      transition: 0.25s;
+    }
+    .quick-city:hover {
+      background: #38bdf8;
+      color: #fff;
+      border-color: #38bdf8;
+    }
+    .weather-info {
+      transition: 0.4s;
+    }
+    .weather-icon-wrapper {
+      font-size: 70px;
+      margin: 15px 0 10px;
+      color: #fbbf24;
+      text-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+    }
+    .temp {
+      font-size: 54px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .city-name {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 6px 0 3px;
+      color: #e2e8f0;
+    }
+    .condition {
+      color: #38bdf8;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 25px;
+      text-transform: capitalize;
+    }
+    .weather-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid #28284e;
+    }
+    .detail-item {
+      background: #101026;
+      padding: 12px 8px;
+      border-radius: 14px;
+      border: 1px solid #262648;
+    }
+    .detail-item i {
+      color: #38bdf8;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .detail-item span {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .detail-item strong {
+      display: block;
+      font-size: 14px;
+      color: #fff;
+      margin-top: 2px;
+    }
+    .loading-spinner {
+      display: none;
+      font-size: 28px;
+      color: #38bdf8;
+      margin: 30px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../../index.html#projects" class="back-btn">
+    <i class="fas fa-arrow-left"></i> Back to Portfolio
+  </a>
+
+  <div class="weather-card">
+    <h1 class="app-title">Weather Forecast</h1>
+    <p class="app-subtitle">Search real-time weather worldwide</p>
+
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city (e.g. Dhaka, London)..." value="Dhaka">
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+
+    <div class="quick-cities">
+      <span class="quick-city" onclick="getWeather('Dhaka')">Dhaka</span>
+      <span class="quick-city" onclick="getWeather('Chittagong')">Chittagong</span>
+      <span class="quick-city" onclick="getWeather('London')">London</span>
+      <span class="quick-city" onclick="getWeather('Tokyo')">Tokyo</span>
+      <span class="quick-city" onclick="getWeather('New York')">New York</span>
+    </div>
+
+    <div class="loading-spinner" id="loadingSpinner">
+      <i class="fas fa-spinner fa-spin"></i>
+    </div>
+
+    <div class="weather-info" id="weatherInfo">
+      <div class="weather-icon-wrapper" id="weatherIcon">
+        <i class="fas fa-sun"></i>
+      </div>
+      <div class="temp" id="tempDisplay">28°C</div>
+      <div class="city-name" id="cityNameDisplay">Dhaka, Bangladesh</div>
+      <div class="condition" id="conditionDisplay">Sunny &amp; Clear Sky</div>
+
+      <div class="weather-details">
+        <div class="detail-item">
+          <i class="fas fa-tint"></i>
+          <span>Humidity</span>
+          <strong id="humidityDisplay">64%</strong>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-wind"></i>
+          <span>Wind Speed</span>
+          <strong id="windDisplay">12 km/h</strong>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-temperature-high"></i>
+          <span>Feels Like</span>
+          <strong id="feelsDisplay">30°C</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cityInput = document.getElementById('cityInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const weatherInfo = document.getElementById('weatherInfo');
+
+    const tempDisplay = document.getElementById('tempDisplay');
+    const cityNameDisplay = document.getElementById('cityNameDisplay');
+    const conditionDisplay = document.getElementById('conditionDisplay');
+    const weatherIcon = document.getElementById('weatherIcon');
+    const humidityDisplay = document.getElementById('humidityDisplay');
+    const windDisplay = document.getElementById('windDisplay');
+    const feelsDisplay = document.getElementById('feelsDisplay');
+
+    // Offline preset data for instant response
+    const presets = {
+      'dhaka': { name: 'Dhaka, Bangladesh', temp: 28, condition: 'Sunny & Clear', icon: 'fa-sun', color: '#fbbf24', humidity: 62, wind: 12, feels: 30 },
+      'chittagong': { name: 'Chittagong, Bangladesh', temp: 27, condition: 'Sea Breeze & Sunny', icon: 'fa-sun', color: '#fbbf24', humidity: 70, wind: 16, feels: 29 },
+      'london': { name: 'London, United Kingdom', temp: 15, condition: 'Partly Cloudy', icon: 'fa-cloud-sun', color: '#94a3b8', humidity: 75, wind: 18, feels: 14 },
+      'tokyo': { name: 'Tokyo, Japan', temp: 19, condition: 'Clear Sky', icon: 'fa-sun', color: '#fbbf24', humidity: 55, wind: 10, feels: 19 },
+      'new york': { name: 'New York, USA', temp: 18, condition: 'Light Showers', icon: 'fa-cloud-rain', color: '#38bdf8', humidity: 68, wind: 15, feels: 17 }
+    };
+
+    function getWeatherCodeInfo(code) {
+      if (code === 0) return { text: 'Clear Sky', icon: 'fa-sun', color: '#fbbf24' };
+      if (code <= 3) return { text: 'Partly Cloudy', icon: 'fa-cloud-sun', color: '#cbd5e1' };
+      if (code <= 48) return { text: 'Foggy / Hazy', icon: 'fa-smog', color: '#94a3b8' };
+      if (code <= 67) return { text: 'Rainy Showers', icon: 'fa-cloud-rain', color: '#38bdf8' };
+      if (code <= 77) return { text: 'Snow Showers', icon: 'fa-snowflake', color: '#e2e8f0' };
+      if (code <= 99) return { text: 'Thunderstorm', icon: 'fa-bolt', color: '#f59e0b' };
+      return { text: 'Pleasant Weather', icon: 'fa-cloud', color: '#cbd5e1' };
+    }
+
+    async function getWeather(cityName) {
+      const query = (cityName || cityInput.value).trim();
+      if (!query) return;
+
+      loadingSpinner.style.display = 'block';
+      weatherInfo.style.opacity = '0.3';
+
+      try {
+        // Free Open-Meteo Geocoding API (no API key needed!)
+        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=en&format=json`);
+        const geoData = await geoRes.json();
+
+        if (geoData.results && geoData.results.length > 0) {
+          const place = geoData.results[0];
+          const lat = place.latitude;
+          const lon = place.longitude;
+          const fullPlaceName = `${place.name}, ${place.country || ''}`;
+
+          // Free Open-Meteo Weather API
+          const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=relative_humidity_2m,apparent_temperature`);
+          const weatherData = await weatherRes.json();
+          const current = weatherData.current_weather;
+
+          const info = getWeatherCodeInfo(current.weathercode);
+          const currentHour = new Date().getHours();
+          const humidity = weatherData.hourly?.relative_humidity_2m?.[currentHour] || 60;
+          const apparent = weatherData.hourly?.apparent_temperature?.[currentHour] || current.temperature;
+
+          cityNameDisplay.innerText = fullPlaceName;
+          tempDisplay.innerText = `${Math.round(current.temperature)}°C`;
+          conditionDisplay.innerText = info.text;
+          weatherIcon.innerHTML = `<i class="fas ${info.icon}"></i>`;
+          weatherIcon.style.color = info.color;
+          humidityDisplay.innerText = `${humidity}%`;
+          windDisplay.innerText = `${Math.round(current.windspeed)} km/h`;
+          feelsDisplay.innerText = `${Math.round(apparent)}°C`;
+        } else {
+          fallbackPreset(query);
+        }
+      } catch (err) {
+        fallbackPreset(query);
+      } finally {
+        loadingSpinner.style.display = 'none';
+        weatherInfo.style.opacity = '1';
+      }
+    }
+
+    function fallbackPreset(query) {
+      const lower = query.toLowerCase();
+      const data = presets[lower] || {
+        name: query.charAt(0).toUpperCase() + query.slice(1),
+        temp: 26,
+        condition: 'Clear & Sunny',
+        icon: 'fa-sun',
+        color: '#fbbf24',
+        humidity: 60,
+        wind: 14,
+        feels: 27
+      };
+      cityNameDisplay.innerText = data.name;
+      tempDisplay.innerText = `${data.temp}°C`;
+      conditionDisplay.innerText = data.condition;
+      weatherIcon.innerHTML = `<i class="fas ${data.icon}"></i>`;
+      weatherIcon.style.color = data.color;
+      humidityDisplay.innerText = `${data.humidity}%`;
+      windDisplay.innerText = `${data.wind} km/h`;
+      feelsDisplay.innerText = `${data.feels}°C`;
+    }
+
+    searchBtn.addEventListener('click', () => getWeather(cityInput.value));
+    cityInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') getWeather(cityInput.value);
+    });
+
+    // Initial load
+    getWeather('Dhaka');
+  </script>
+</body>
+</html>

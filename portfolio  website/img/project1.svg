@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1b2a"/>
+      <stop offset="50%" stop-color="#112233"/>
+      <stop offset="100%" stop-color="#0a192f"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a2d42"/>
+      <stop offset="100%" stop-color="#132337"/>
+    </linearGradient>
+    <filter id="glow1" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="380" rx="16" fill="url(#bgGrad1)"/>
+
+  <!-- Browser Header -->
+  <rect width="600" height="42" rx="16" fill="#132337"/>
+  <rect y="26" width="600" height="16" fill="#132337"/>
+  <!-- Browser Dots -->
+  <circle cx="28" cy="21" r="6" fill="#ff5f56"/>
+  <circle cx="48" cy="21" r="6" fill="#ffbd2e"/>
+  <circle cx="68" cy="21" r="6" fill="#27c93f"/>
+  <!-- Address bar -->
+  <rect x="95" y="10" width="350" height="22" rx="11" fill="#0d1b2a" opacity="0.8"/>
+  <text x="115" y="25" fill="#14b8a6" font-family="'Poppins', sans-serif" font-size="11" font-weight="500">https://sumaiya-nursing-portfolio.live</text>
+
+  <!-- Content Mockup -->
+  <!-- Top Badge -->
+  <rect x="40" y="62" width="180" height="26" rx="13" fill="#0d9488" opacity="0.2"/>
+  <circle cx="54" cy="75" r="4" fill="#14b8a6"/>
+  <text x="66" y="79" fill="#14b8a6" font-family="'Poppins', sans-serif" font-size="11" font-weight="600">HEALTHCARE &amp; NURSING</text>
+
+  <!-- Title -->
+  <text x="40" y="120" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="24" font-weight="700">Sumaiya Akter</text>
+  <text x="40" y="145" fill="#94a3b8" font-family="'Poppins', sans-serif" font-size="14">Nursing Student Portfolio • Dinajpur</text>
+
+  <!-- Heartbeat / ECG line -->
+  <path d="M 40 190 L 110 190 L 125 170 L 140 215 L 155 150 L 170 220 L 185 185 L 195 190 L 320 190" 
+        stroke="url(#roseGrad)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow1)"/>
+
+  <!-- Feature Cards -->
+  <rect x="40" y="225" width="135" height="115" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.5"/>
+  <circle cx="68" cy="255" r="14" fill="#0d9488" opacity="0.25"/>
+  <text x="63" y="260" fill="#14b8a6" font-family="'Poppins', sans-serif" font-size="16" font-weight="bold">✚</text>
+  <text x="55" y="295" fill="#f1f5f9" font-family="'Poppins', sans-serif" font-size="13" font-weight="600">Clinical Skills</text>
+  <text x="55" y="318" fill="#64748b" font-family="'Poppins', sans-serif" font-size="11">IV, CPR &amp; Care</text>
+
+  <rect x="190" y="225" width="135" height="115" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.5"/>
+  <circle cx="218" cy="255" r="14" fill="#e11d48" opacity="0.25"/>
+  <text x="212" y="260" fill="#fb7185" font-family="'Poppins', sans-serif" font-size="15" font-weight="bold">♥</text>
+  <text x="205" y="295" fill="#f1f5f9" font-family="'Poppins', sans-serif" font-size="13" font-weight="600">CV Modal</text>
+  <text x="205" y="318" fill="#64748b" font-family="'Poppins', sans-serif" font-size="11">Print / PDF Ready</text>
+
+  <!-- Right Side Visual Card -->
+  <rect x="350" y="70" width="210" height="270" rx="16" fill="url(#cardGrad)" stroke="#224263" stroke-width="1.5"/>
+  <!-- Mini Header -->
+  <circle cx="380" cy="105" r="18" fill="url(#tealGrad)"/>
+  <text x="375" y="110" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="14" font-weight="bold">SA</text>
+  <text x="410" y="103" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="13" font-weight="600">Sumaiya Akter</text>
+  <text x="410" y="118" fill="#14b8a6" font-family="'Poppins', sans-serif" font-size="10">Dinajpur, BD</text>
+
+  <!-- Mini Stats -->
+  <rect x="370" y="145" width="170" height="50" rx="8" fill="#0d1b2a"/>
+  <text x="382" y="166" fill="#94a3b8" font-family="'Poppins', sans-serif" font-size="10">Active Rotations</text>
+  <text x="382" y="185" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="14" font-weight="700">Medicine &amp; Surgery</text>
+
+  <rect x="370" y="205" width="170" height="50" rx="8" fill="#0d1b2a"/>
+  <text x="382" y="226" fill="#94a3b8" font-family="'Poppins', sans-serif" font-size="10">Care Philosophy</text>
+  <text x="382" y="245" fill="#fb7185" font-family="'Poppins', sans-serif" font-size="13" font-weight="600">Compassion &amp; Ethics</text>
+
+  <!-- Mini Button -->
+  <rect x="370" y="275" width="170" height="38" rx="19" fill="url(#tealGrad)"/>
+  <text x="415" y="299" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="12" font-weight="600">View Portfolio →</text>
+</svg>

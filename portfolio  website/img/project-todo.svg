@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="todoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0c24"/>
+      <stop offset="50%" stop-color="#191338"/>
+      <stop offset="100%" stop-color="#140d2b"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#d946ef"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="380" rx="16" fill="url(#todoBg)"/>
+
+  <!-- Browser Header -->
+  <rect width="600" height="42" rx="16" fill="#1b143b"/>
+  <rect y="26" width="600" height="16" fill="#1b143b"/>
+  <circle cx="28" cy="21" r="6" fill="#ff5f56"/>
+  <circle cx="48" cy="21" r="6" fill="#ffbd2e"/>
+  <circle cx="68" cy="21" r="6" fill="#27c93f"/>
+  <rect x="95" y="10" width="350" height="22" rx="11" fill="#0d0a21" opacity="0.8"/>
+  <text x="115" y="25" fill="#c084fc" font-family="'Poppins', sans-serif" font-size="11" font-weight="500">https://kaium-taskflow.app</text>
+
+  <!-- Badge -->
+  <rect x="40" y="60" width="160" height="26" rx="13" fill="#8b5cf6" opacity="0.2"/>
+  <circle cx="54" cy="73" r="4" fill="#a855f7"/>
+  <text x="65" y="77" fill="#c084fc" font-family="'Poppins', sans-serif" font-size="11" font-weight="600">MINI PROJECT • CRUD</text>
+
+  <!-- Title -->
+  <text x="40" y="118" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="24" font-weight="700">TaskFlow Tracker</text>
+  <text x="40" y="140" fill="#94a3b8" font-family="'Poppins', sans-serif" font-size="13">Interactive To-Do with LocalStorage</text>
+
+  <!-- Add Task Input Mockup -->
+  <rect x="40" y="160" width="280" height="40" rx="10" fill="#23194a" stroke="#3c2c78" stroke-width="1.5"/>
+  <text x="56" y="185" fill="#64748b" font-family="'Poppins', sans-serif" font-size="12">✍ Add a new task...</text>
+  <rect x="250" y="165" width="65" height="30" rx="8" fill="url(#purpleGrad)"/>
+  <text x="268" y="185" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="12" font-weight="bold">+ Add</text>
+
+  <!-- Filter tabs -->
+  <rect x="40" y="215" width="48" height="24" rx="12" fill="url(#purpleGrad)"/>
+  <text x="53" y="231" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="11" font-weight="600">All</text>
+
+  <rect x="96" y="215" width="62" height="24" rx="12" fill="#23194a"/>
+  <text x="109" y="231" fill="#94a3b8" font-family="'Poppins', sans-serif" font-size="11">Active</text>
+
+  <rect x="166" y="215" width="85" height="24" rx="12" fill="#23194a"/>
+  <text x="177" y="231" fill="#94a3b8" font-family="'Poppins', sans-serif" font-size="11">Completed</text>
+
+  <!-- Task item 1 (Completed) -->
+  <rect x="40" y="250" width="280" height="42" rx="10" fill="#23194a" stroke="#3b2b73" stroke-width="1"/>
+  <circle cx="62" cy="271" r="10" fill="url(#greenGrad)"/>
+  <text x="58" y="275" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="11" font-weight="bold">✓</text>
+  <text x="82" y="275" fill="#94a3b8" font-family="'Poppins', sans-serif" font-size="12" text-decoration="line-through">Design Hero Section in Figma</text>
+
+  <!-- Task item 2 (Completed) -->
+  <rect x="40" y="300" width="280" height="42" rx="10" fill="#23194a" stroke="#3b2b73" stroke-width="1"/>
+  <circle cx="62" cy="321" r="10" fill="url(#greenGrad)"/>
+  <text x="58" y="325" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="11" font-weight="bold">✓</text>
+  <text x="82" y="325" fill="#94a3b8" font-family="'Poppins', sans-serif" font-size="12" text-decoration="line-through">Build Responsive Grid Layout</text>
+
+  <!-- Right Side Analytics / Progress Card -->
+  <rect x="345" y="65" width="215" height="280" rx="16" fill="#23194a" stroke="#45328c" stroke-width="1.5"/>
+  
+  <text x="365" y="98" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="15" font-weight="700">Today's Progress</text>
+  <text x="365" y="116" fill="#a78bfa" font-family="'Poppins', sans-serif" font-size="11">Keep it up! 75% done</text>
+
+  <!-- Circular progress mockup -->
+  <circle cx="452" cy="180" r="48" fill="none" stroke="#171033" stroke-width="12"/>
+  <circle cx="452" cy="180" r="48" fill="none" stroke="url(#purpleGrad)" stroke-width="12" 
+          stroke-dasharray="301" stroke-dashoffset="75" stroke-linecap="round" transform="rotate(-90 452 180)"/>
+  <text x="432" y="188" fill="#ffffff" font-family="'Poppins', sans-serif" font-size="20" font-weight="700">75%</text>
+
+  <!-- Stats footer -->
+  <rect x="365" y="250" width="80" height="50" rx="10" fill="#171033"/>
+  <text x="375" y="270" fill="#94a3b8" font-family="'Poppins', sans-serif" font-size="10">Done</text>
+  <text x="375" y="292" fill="#34d399" font-family="'Poppins', sans-serif" font-size="16" font-weight="700">3 tasks</text>
+
+  <rect x="460" y="250" width="80" height="50" rx="10" fill="#171033"/>
+  <text x="470" y="270" fill="#94a3b8" font-family="'Poppins', sans-serif" font-size="10">Pending</text>
+  <text x="470" y="292" fill="#f43f5e" font-family="'Poppins', sans-serif" font-size="16" font-weight="700">1 task</text>
+</svg>

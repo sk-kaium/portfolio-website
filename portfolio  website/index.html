@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SK Kaium | Frontend Developer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="logo">
+        <img src="img/stock-vector-sk-monogram-with-crown-logo-2633087465.jpg" alt="SK Kaium Logo">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="menu" id="menu"><i class="fas fa-bars"></i></div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+      <h1>Hi, I'm <span>SK Kaium</span></h1>
+      <h2>I'm a Frontend Developer</h2>
+      <p>I create beautiful, responsive and user-friendly websites using modern web technologies.</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+      <div class="social">
+        <a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <!-- এখানে নিজের ছবি বসাবে -->
+      <img src="img/WhatsApp Image 2026-11-10 at 12.11.28 PM.jpeg" alt="SK Kaium">
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <p>
+      Hello! I'm SK Kaium, a passionate Frontend Developer.
+      I enjoy creating modern websites with clean code,
+      attractive designs and responsive layouts.
+      I work with HTML, CSS, JavaScript and WordPress.
+    </p>
+  </section>
+
+  <section class="skills section" id="skills">
+    <h2 class="section-title">My <span>Skills</span></h2>
+    <div class="skill-container">
+      <div class="skill-card"><i class="fab fa-html5"></i>
+        <h3>HTML5</h3>
+      </div>
+      <div class="skill-card"><i class="fab fa-css3-alt"></i>
+        <h3>CSS3</h3>
+      </div>
+      <div class="skill-card"><i class="fab fa-js"></i>
+        <h3>JavaScript</h3>
+      </div>
+      <div class="skill-card"><i class="fab fa-wordpress"></i>
+        <h3>WordPress</h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects section" id="projects">
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <div class="project-container">
+      <!-- Mini Project 1: Weather App -->
+      <div class="project-card">
+        <div class="project-img-wrapper">
+          <img src="img/project-weather.svg" alt="Live Weather Forecast App">
+        </div>
+        <div class="project-content">
+          <div class="project-tags">
+            <span class="project-tag">HTML5</span>
+            <span class="project-tag">CSS3</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">Weather API</span>
+          </div>
+          <h3>Weather Forecast App</h3>
+          <p>Real-time weather application with city search, temperature display, humidity, wind speed, and dynamic animated weather condition graphics.</p>
+          <div class="project-links">
+            <a href="projects/weather-app/index.html" target="_blank" class="btn-demo">
+              <i class="fas fa-external-link-alt"></i> Live Demo
+            </a>
+            <a href="https://github.com/" target="_blank" class="btn-code">
+              <i class="fab fa-github"></i> Code
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Project 2: To-Do App -->
+      <div class="project-card">
+        <div class="project-img-wrapper">
+          <img src="img/project-todo.svg" alt="TaskFlow To-Do List Tracker">
+        </div>
+        <div class="project-content">
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">LocalStorage</span>
+            <span class="project-tag">CSS3</span>
+            <span class="project-tag">HTML5</span>
+          </div>
+          <h3>TaskFlow To-Do Tracker</h3>
+          <p>Productivity task management app featuring task creation, check-to-complete, category filters (All, Active, Done), and persistent localStorage.</p>
+          <div class="project-links">
+            <a href="projects/todo-app/index.html" target="_blank" class="btn-demo">
+              <i class="fas fa-external-link-alt"></i> Live Demo
+            </a>
+            <a href="https://github.com/" target="_blank" class="btn-code">
+              <i class="fab fa-github"></i> Code
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Project 3: Quiz App -->
+      <div class="project-card">
+        <div class="project-img-wrapper">
+          <img src="img/project-quiz.svg" alt="QuizMaster Interactive Web Game">
+        </div>
+        <div class="project-content">
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">HTML5</span>
+            <span class="project-tag">CSS3</span>
+            <span class="project-tag">DOM Logic</span>
+          </div>
+          <h3>QuizMaster Trivia App</h3>
+          <p>Interactive web quiz application with multiple-choice questions, live countdown timer, instant feedback on answers, and real-time score calculation.</p>
+          <div class="project-links">
+            <a href="projects/quiz-app/index.html" target="_blank" class="btn-demo">
+              <i class="fas fa-external-link-alt"></i> Live Demo
+            </a>
+            <a href="https://github.com/" target="_blank" class="btn-code">
+              <i class="fab fa-github"></i> Code
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Projects (Saved for your portfolio)
+      <div class="project-card">
+        <div class="project-img-wrapper">
+          <img src="img/project2.svg" alt="TechNova E-Commerce Gadget Store">
+        </div>
+        <div class="project-content">
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">CSS3</span>
+            <span class="project-tag">HTML5</span>
+            <span class="project-tag">LocalStorage</span>
+          </div>
+          <h3>TechNova Gadget Store</h3>
+          <p>Interactive electronics and gadgets web app with live category filtering, responsive shopping cart drawer, localStorage state persistence, and checkout workflow.</p>
+          <div class="project-links">
+            <a href="#projects" class="btn-demo"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/" target="_blank" class="btn-code"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img-wrapper">
+          <img src="img/project3.svg" alt="Zenith Creative Digital Agency">
+        </div>
+        <div class="project-content">
+          <div class="project-tags">
+            <span class="project-tag">HTML5</span>
+            <span class="project-tag">CSS3</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">WordPress</span>
+          </div>
+          <h3>Zenith Creative Agency</h3>
+          <p>High-converting modern digital agency landing page with sleek animations, interactive performance charts, customer reviews, and responsive contact form.</p>
+          <div class="project-links">
+            <a href="#projects" class="btn-demo"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/" target="_blank" class="btn-code"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+      -->
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2 class="section-title">Contact <span>Me</span></h2>
+    <p>Have a project in mind or want to collaborate? Send me a message!</p>
+
+    <div class="contact-info">
+      <p><i class="fas fa-envelope"></i> <a href="mailto:mdkaiumali471@gmail.com" style="color: #c49eff; text-decoration: none; font-weight: 500;">mdkaiumali471@gmail.com</a></p>
+    </div>
+
+    <form id="contact-form" action="https://formsubmit.co/mdkaiumali471@gmail.com" method="POST">
+      <!-- FormSubmit Anti-Spam & Configuration -->
+      <input type="text" name="_honey" style="display:none">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_subject" value="New Message from SK Kaium Portfolio Website!">
+      <input type="hidden" name="_template" value="table">
+
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email Address" required>
+      <input type="text" name="title" placeholder="Subject" required>
+      <textarea name="message" placeholder="Write your message here..." required></textarea>
+
+      <button type="submit" id="send-btn">
+        Send Message
+      </button>
+    </form>
+
+    <p id="status"></p>
+  </section>
+
+  <footer>
+    <p>© 2026 SK Kaium. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
